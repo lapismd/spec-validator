@@ -1,5 +1,9 @@
 # CLI
 
+With `specFirst.dependencyUpdates` enabled, `first` and the aggregate check MUST
+read the selected VCS revisions before exempting version changes; explicit
+path-only input MUST retain normal protection when file contents are unknown.
+
 The `spec-validator` binary is the supported entry point. Global output flags apply to every command.
 
 ## Public surface coverage

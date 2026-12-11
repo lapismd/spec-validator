@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "6c0d696e29451628d10ad4124c746b60e622d10f",
+  "sourceCommit": "1a3fdfff2c6d54cfcfa3d8e70f16a24d8822b368",
   "limits": {
     "newProductionCountedLines": 300,
     "newTestCountedLines": 500,
@@ -72,6 +72,11 @@
       "physicalLines": 12,
       "forbiddenImportCount": 0
     },
+    "scripts/dependency-automation/spec-policy.mjs": {
+      "countedLines": 125,
+      "physicalLines": 132,
+      "forbiddenImportCount": 0
+    },
     "scripts/prepare-cli-bin.ts": {
       "countedLines": 46,
       "physicalLines": 50,
@@ -132,6 +137,16 @@
       "physicalLines": 85,
       "forbiddenImportCount": 0
     },
+    "src/commands/doctor-files.spec.ts": {
+      "countedLines": 116,
+      "physicalLines": 123,
+      "forbiddenImportCount": 0
+    },
+    "src/commands/doctor-files.ts": {
+      "countedLines": 47,
+      "physicalLines": 48,
+      "forbiddenImportCount": 0
+    },
     "src/commands/doctor-qmd.spec.ts": {
       "countedLines": 93,
       "physicalLines": 102,
@@ -148,8 +163,8 @@
       "forbiddenImportCount": 0
     },
     "src/commands/first.ts": {
-      "countedLines": 108,
-      "physicalLines": 112,
+      "countedLines": 111,
+      "physicalLines": 115,
       "forbiddenImportCount": 0
     },
     "src/commands/init.ts": {
@@ -208,8 +223,8 @@
       "forbiddenImportCount": 0
     },
     "src/config-validators.ts": {
-      "countedLines": 124,
-      "physicalLines": 124,
+      "countedLines": 125,
+      "physicalLines": 125,
       "forbiddenImportCount": 0
     },
     "src/config.spec.ts": {
@@ -243,8 +258,8 @@
       "forbiddenImportCount": 0
     },
     "src/index-core.ts": {
-      "countedLines": 36,
-      "physicalLines": 36,
+      "countedLines": 41,
+      "physicalLines": 41,
       "forbiddenImportCount": 0
     },
     "src/index.ts": {
@@ -253,8 +268,8 @@
       "forbiddenImportCount": 0
     },
     "src/layout-types.ts": {
-      "countedLines": 46,
-      "physicalLines": 46,
+      "countedLines": 47,
+      "physicalLines": 47,
       "forbiddenImportCount": 0
     },
     "src/model.ts": {
@@ -332,6 +347,41 @@
       "physicalLines": 74,
       "forbiddenImportCount": 0
     },
+    "src/validators/dependency-text.ts": {
+      "countedLines": 134,
+      "physicalLines": 140,
+      "forbiddenImportCount": 0
+    },
+    "src/validators/dependency-update.spec.ts": {
+      "countedLines": 152,
+      "physicalLines": 160,
+      "forbiddenImportCount": 0
+    },
+    "src/validators/dependency-update.ts": {
+      "countedLines": 111,
+      "physicalLines": 118,
+      "forbiddenImportCount": 0
+    },
+    "src/validators/dependency-updates.spec.ts": {
+      "countedLines": 114,
+      "physicalLines": 119,
+      "forbiddenImportCount": 0
+    },
+    "src/validators/dependency-vcs-content.spec.ts": {
+      "countedLines": 63,
+      "physicalLines": 65,
+      "forbiddenImportCount": 0
+    },
+    "src/validators/dependency-vcs-content.ts": {
+      "countedLines": 22,
+      "physicalLines": 24,
+      "forbiddenImportCount": 0
+    },
+    "src/validators/dependency-version.ts": {
+      "countedLines": 13,
+      "physicalLines": 14,
+      "forbiddenImportCount": 0
+    },
     "src/validators/document-layout.spec.ts": {
       "countedLines": 93,
       "physicalLines": 93,
@@ -392,9 +442,19 @@
       "physicalLines": 69,
       "forbiddenImportCount": 0
     },
+    "src/validators/spec-first-diff.ts": {
+      "countedLines": 60,
+      "physicalLines": 62,
+      "forbiddenImportCount": 0
+    },
+    "src/validators/spec-first-findings.ts": {
+      "countedLines": 26,
+      "physicalLines": 27,
+      "forbiddenImportCount": 0
+    },
     "src/validators/spec-first-vcs.ts": {
-      "countedLines": 145,
-      "physicalLines": 148,
+      "countedLines": 127,
+      "physicalLines": 129,
       "forbiddenImportCount": 0
     },
     "src/validators/spec-first.spec.ts": {
@@ -404,7 +464,7 @@
     },
     "src/validators/spec-first.ts": {
       "countedLines": 210,
-      "physicalLines": 221,
+      "physicalLines": 220,
       "forbiddenImportCount": 0
     },
     "src/validators/storybook-catalog.spec.ts": {
@@ -445,6 +505,11 @@
     "tests/architecture.test.ts": {
       "countedLines": 245,
       "physicalLines": 271,
+      "forbiddenImportCount": 0
+    },
+    "tests/dependency-completion.test.ts": {
+      "countedLines": 46,
+      "physicalLines": 46,
       "forbiddenImportCount": 0
     }
   }

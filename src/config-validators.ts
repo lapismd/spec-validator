@@ -112,6 +112,7 @@ export function resolveValidators(input: ValidatorOptions): ResolvedValidators {
       },
     ),
     specFirst: resolveValidator<"specFirst">(input.specFirst, {
+      dependencyUpdates: false,
       mode: "mapped" as const,
       canonicalPattern: "^spec/src/(?!SUMMARY\\.md$).+\\.md$",
       ignore: [],

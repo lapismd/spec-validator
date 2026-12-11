@@ -30,6 +30,7 @@ export default defineConfig(headingRequirements(), {
     qmd: { collection: "spec-validator" },
     markdownlint: { config: ".markdownlint-cli2.jsonc" },
     specFirst: {
+      dependencyUpdates: true,
       mode: "mapped",
       ignore: [
         "(^|/)node_modules/",

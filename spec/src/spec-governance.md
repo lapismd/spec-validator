@@ -59,6 +59,13 @@ The mapped canonical owners and exact-range release gates remain unchanged.
 
 **Requirement.** A protected source, config, CLI, doctor, init, skill, or package-script change MUST include every mapped canonical chapter in the same local or CI diff, and the gate MUST fail closed when the change set cannot be determined.
 
+Consumers MAY enable `specFirst.dependencyUpdates` to exempt existing dependency
+version changes and lockfile refreshes from chapter-edit requirements for every
+author and event. The exemption MUST use complete before/after file evidence,
+preserve dependency names and non-version manifest fields, and retain mapped
+requirements for implementation, scripts, public APIs and other configuration.
+It MUST NOT skip validation, configured functional lanes, audits or release gates.
+
 ### Acceptance details
 
 - Local runs MUST inspect the current Jujutsu change, or Git when Jujutsu is absent.

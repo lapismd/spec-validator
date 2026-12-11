@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2
+
+Add opt-in `specFirst.dependencyUpdates` so existing npm, pnpm catalog/override,
+Cargo and Go dependency version updates and recognized lockfile refreshes do not
+require canonical chapter edits. Classification uses complete Git/Jujutsu file
+revisions for every author and event, preserving protection for implementation,
+scripts, public APIs, dependency additions and other configuration changes.
+Functional validators, audits, tests and release checks remain active. Export
+the pure `isDependencyUpdate` classifier for source-owned integration guards.
+
 ## 0.2.1
 
 Fix `doctor` verification-matrix discovery to honor the resolved consumer

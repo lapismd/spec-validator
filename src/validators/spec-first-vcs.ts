@@ -1,66 +1,14 @@
 import { toPosix } from "../model.js";
-import { existsSync, path, spawnSync } from "../platform/current.js";
+import {
+  existsSync,
+  path,
+  readFileSync,
+  spawnSync,
+} from "../platform/current.js";
 import type { SpecFirstChange } from "./spec-first.js";
-function normalizePath(value: string) {
-  return value.replaceAll("\\", "/").replace(/^\.\//, "");
-}
-function parseDiffHeader(line: string): [string, string] | null {
-  const source = line.slice("diff --git ".length);
-  const match =
-    /^(?:"((?:[^"\\]|\\.)*)"|(\S+))\s+(?:"((?:[^"\\]|\\.)*)"|(\S+))$/.exec(
-      source,
-    );
-  if (!match) return null;
-  const decode = (quoted: string | undefined, plain: string | undefined) => {
-    const value = quoted === undefined ? plain : JSON.parse(`"${quoted}"`);
-    return value?.replace(/^[ab]\//, "");
-  };
-  try {
-    const before = decode(match[1], match[2]);
-    const after = decode(match[3], match[4]);
-    return before && after ? [before, after] : null;
-  } catch {
-    return null;
-  }
-}
-
-export function parseUnifiedDiff(source: string): SpecFirstChange[] {
-  const changes = new Map<string, SpecFirstChange>();
-  let currentPaths: string[] = [];
-  let sawHeader = false;
-  for (const line of source.split(/\r?\n/)) {
-    if (line.startsWith("diff --git ")) {
-      const header = parseDiffHeader(line);
-      if (!header) throw new Error(`unsupported unified diff header: ${line}`);
-      sawHeader = true;
-      currentPaths = [...new Set(header.map(normalizePath))];
-      for (const currentPath of currentPaths) {
-        if (!changes.has(currentPath)) {
-          changes.set(currentPath, { path: currentPath, changedLines: [] });
-        }
-      }
-      continue;
-    }
-    if (
-      !currentPaths.length ||
-      line.startsWith("+++") ||
-      line.startsWith("---")
-    ) {
-      continue;
-    }
-    if (line.startsWith("+") || line.startsWith("-")) {
-      for (const currentPath of currentPaths) {
-        changes.get(currentPath)!.changedLines!.push(line.slice(1));
-      }
-    }
-  }
-  if (source.trim() && !sawHeader) {
-    throw new Error(
-      "non-empty change-set output contained no unified diff headers",
-    );
-  }
-  return [...changes.values()];
-}
+import { parseUnifiedDiff } from "./spec-first-diff.js";
+export { parseUnifiedDiff } from "./spec-first-diff.js";
+import { withDependencyContent } from "./dependency-vcs-content.js";
 
 function run(command: string, args: string[], cwd: string): string {
   const result = spawnSync(command, args, {
@@ -80,7 +28,12 @@ function run(command: string, args: string[], cwd: string): string {
 }
 
 export function changesFromVcs(
-  options: { base?: string; head?: string; files?: string[] },
+  options: {
+    base?: string;
+    head?: string;
+    files?: string[];
+    dependencyUpdates?: boolean;
+  },
   repoRoot: string,
   execute = run,
 ): SpecFirstChange[] {
@@ -109,38 +62,66 @@ export function changesFromVcs(
     if (!parents.length)
       throw new Error("selected Jujutsu revision has no parent");
     return parents.flatMap((base) =>
-      parseUnifiedDiff(
-        execute(
-          "jj",
-          [
-            "--no-pager",
-            "--color=never",
-            "diff",
-            "--git",
-            "--from",
-            base,
-            "--to",
-            head,
-          ],
-          repoRoot,
+      withDependencyContent(
+        parseUnifiedDiff(
+          execute(
+            "jj",
+            [
+              "--no-pager",
+              "--color=never",
+              "diff",
+              "--git",
+              "--from",
+              base,
+              "--to",
+              head,
+            ],
+            repoRoot,
+          ),
         ),
+        options.dependencyUpdates ?? false,
+        (file) =>
+          execute(
+            "jj",
+            ["--no-pager", "file", "show", "-r", base, file],
+            repoRoot,
+          ),
+        (file) =>
+          execute(
+            "jj",
+            ["--no-pager", "file", "show", "-r", head, file],
+            repoRoot,
+          ),
       ),
     );
   }
   if (options.base || existsSync(path.join(repoRoot, ".git")))
-    return parseUnifiedDiff(
-      execute(
-        "git",
-        [
-          "diff",
-          "--no-ext-diff",
-          "--unified=0",
-          options.base ?? "HEAD",
-          ...(options.base ? [options.head ?? "HEAD"] : []),
-          "--",
-        ],
-        repoRoot,
+    return withDependencyContent(
+      parseUnifiedDiff(
+        execute(
+          "git",
+          [
+            "diff",
+            "--no-ext-diff",
+            "--unified=0",
+            options.base ?? "HEAD",
+            ...(options.base ? [options.head ?? "HEAD"] : []),
+            "--",
+          ],
+          repoRoot,
+        ),
       ),
+      options.dependencyUpdates ?? false,
+      (file) =>
+        execute("git", ["show", `${options.base ?? "HEAD"}:${file}`], repoRoot),
+      (file) =>
+        options.base
+          ? execute(
+              "git",
+              ["show", `${options.head ?? "HEAD"}:${file}`],
+              repoRoot,
+            )
+          : readFileSync(path.join(repoRoot, file), "utf8"),
     );
   throw new Error(
     "neither .jj nor .git is available; pass explicit --file paths",

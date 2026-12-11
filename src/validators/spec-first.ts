@@ -1,18 +1,19 @@
 import { diagnostic } from "../diagnostics.js";
+import { findingsFromResult } from "./spec-first-findings.js";
+export { findingsFromResult } from "./spec-first-findings.js";
+import {
+  isDependencyUpdate,
+  type DependencyUpdateChange,
+} from "./dependency-update.js";
 import type { ChangeConfirmation } from "../layout-types.js";
 import { changesFromVcs } from "./spec-first-vcs.js";
 export { changesFromVcs, parseUnifiedDiff } from "./spec-first-vcs.js";
 
-import type {
-  Diagnostic,
-  ResolvedValidators,
-  ValidationContext,
-} from "../types.js";
+import type { ResolvedValidators, ValidationContext } from "../types.js";
 
 export const name = "specFirst";
 
-export interface SpecFirstChange {
-  path: string;
+export interface SpecFirstChange extends DependencyUpdateChange {
   changedLines?: string[];
 }
 
@@ -20,6 +21,7 @@ export interface SpecFirstResult {
   files: string[];
   specFiles: string[];
   protectedFiles: string[];
+  dependencyFiles: string[];
   requiredChapters: string[];
   missingChapters: string[];
   unmappedProductionFiles: string[];
@@ -37,6 +39,7 @@ export function classifySpecFirstChanges(
   confirmations: ChangeConfirmation[] = [],
 ): SpecFirstResult {
   const options: Exclude<ResolvedValidators["specFirst"], false> = {
+    dependencyUpdates: false,
     mode: "mapped",
     canonicalPattern: "^spec/src/(?!SUMMARY\\.md$).+\\.md$",
     ignore: [],
@@ -55,23 +58,39 @@ export function classifySpecFirstChanges(
     (pattern) => new RegExp(pattern),
   );
   const changes = new Map<string, SpecFirstChange>();
+  const dependencyOnly = new Map<string, boolean>();
   for (const input of inputChanges) {
     const change = typeof input === "string" ? { path: input } : input;
     const normalized = normalizePath(change.path);
     if (!normalized) continue;
+    const previous = changes.get(normalized);
+    dependencyOnly.set(
+      normalized,
+      (dependencyOnly.get(normalized) ?? true) &&
+        isDependencyUpdate({ ...change, path: normalized }),
+    );
     changes.set(normalized, {
+      ...change,
       path: normalized,
-      changedLines: change.changedLines ?? [],
+      changedLines: [
+        ...(previous?.changedLines ?? []),
+        ...(change.changedLines ?? []),
+      ],
     });
   }
   const files = [...changes.keys()].sort();
   const specFiles = files.filter((file) => canonicalSpecPattern.test(file));
   const protectedFiles: string[] = [];
+  const dependencyFiles: string[] = [];
   const required = new Map<string, string[]>();
   const unmappedProductionFiles: string[] = [];
 
   for (const file of files) {
     if (canonicalSpecPattern.test(file)) continue;
+    if (options.dependencyUpdates && dependencyOnly.get(file)) {
+      dependencyFiles.push(file);
+      continue;
+    }
     const change = changes.get(file)!;
     const matched = rules.flatMap((rule) => {
       const match = rule.pattern.exec(file);
@@ -159,6 +178,7 @@ export function classifySpecFirstChanges(
     files,
     specFiles,
     protectedFiles,
+    dependencyFiles,
     requiredChapters,
     missingChapters,
     unmappedProductionFiles,
@@ -174,36 +194,15 @@ function contextualAnyChapter(
   return "spec/src/<canonical-chapter>.md";
 }
 
-export function findingsFromResult(
-  result: SpecFirstResult,
-  rule: string,
-): Diagnostic[] {
-  return [
-    ...result.missingChapters.map((chapter) =>
-      diagnostic({
-        code: "SPEC-FIRST-MISSING",
-        rule,
-        file: chapter,
-        message: "protected change is missing its mapped canonical chapter",
-      }),
-    ),
-    ...result.unmappedProductionFiles.map((file) =>
-      diagnostic({
-        code: "SPEC-FIRST-UNMAPPED",
-        rule,
-        file,
-        message: "protected file has no spec-first chapter mapping",
-      }),
-    ),
-  ];
-}
-
 export function validate(context: ValidationContext) {
   const options = context.config.validators.specFirst;
   if (options === false) return [];
   try {
     const result = classifySpecFirstChanges(
-      changesFromVcs({}, context.model.repoRoot),
+      changesFromVcs(
+        { dependencyUpdates: options.dependencyUpdates },
+        context.model.repoRoot,
+      ),
       options,
       options.confirmationProvider?.(context.model.repoRoot, {}) ?? [],
     );
