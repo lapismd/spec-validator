@@ -50,7 +50,10 @@ export async function runFirst(
   }
   try {
     const result = classifySpecFirstChanges(
-      changesFromVcs(selection, repoRoot),
+      changesFromVcs(
+        { ...selection, dependencyUpdates: options.dependencyUpdates },
+        repoRoot,
+      ),
       options,
       options.confirmationProvider?.(repoRoot, selection) ?? [],
     );

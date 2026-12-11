@@ -41,7 +41,7 @@ Built-in validators are named modules. Each can be enabled, configured, or repla
 - Verification MUST support configured sections and headers, single or grouped IDs, exact-one or at-least-one row multiplicity, reference-only traceability, exact or prefix statuses and global coverage across configured files; selected verification documents MUST not define requirements.
 - Storybook catalog validation MUST support local helpers, raw examples, Svelte module scripts and markup parameters, package story discovery, and configurable boundary and language rules.
 - Storybook mirrors MUST support target, title, metadata-only content, order, and registry coverage checks when enabled; order checks MUST preserve parent index pages in nested `storySort` groups, ignore structural groups without SUMMARY chapters, and accept a matching specification group as the first top-level item.
-- Spec-first MUST support ordered path mappings, capture maps, ignored paths, conditional changed-line protection, and mapped-chapter or any-canonical modes.
+- Spec-first MUST support ordered path mappings, capture maps, ignored paths, conditional changed-line protection, optional dependency-version exemptions, and mapped-chapter or any-canonical modes.
 
 ## SV-VAL-004 — Bounded documents and navigation
 

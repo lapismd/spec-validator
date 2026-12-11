@@ -36,6 +36,7 @@ export type ConfirmationProvider = (
   selection: ConfirmationSelection,
 ) => ChangeConfirmation[];
 export interface SpecFirstOptions {
+  dependencyUpdates?: boolean;
   mode?: "mapped" | "any";
   canonicalPattern?: string;
   ignore?: string[];

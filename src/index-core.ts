@@ -27,6 +27,11 @@ export {
   changesFromVcs,
 } from "./validators/spec-first.js";
 export { runCli } from "./cli-core.js";
+export {
+  isDependencyUpdate,
+  dependencyUpdatePath,
+  type DependencyUpdateChange,
+} from "./validators/dependency-update.js";
 export type {
   CheckLaneConfig,
   Diagnostic,
