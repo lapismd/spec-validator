@@ -40,7 +40,7 @@ export default defineConfig(headingRequirements(), {
       ],
       rules: [
         {
-          pattern: "^\\.github/workflows/",
+          pattern: "^\\.(?:forgejo|github)/workflows/",
           chapters: ["spec/src/architecture.md"],
         },
         {
@@ -107,7 +107,7 @@ export default defineConfig(headingRequirements(), {
         },
       ],
       protected: [
-        "^\\.github/workflows/",
+        "^\\.(?:forgejo|github)/workflows/",
         "^src/",
         "^spec-validator\\.config\\.(?:ts|mjs|json)$",
         "^skill/",

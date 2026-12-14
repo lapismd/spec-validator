@@ -82,6 +82,7 @@ It MUST NOT skip validation, configured functional lanes, audits or release gate
 - `.gitignore` MUST contain `spec/book/` and, when QMD is enabled, `.qmd/index.sqlite*`, and staged navigation MUST ignore `spec/.generated/`.
 - Tracked files under `spec/book/` MUST fail the book validator.
 - Doctor `--fix` MAY append missing ignore lines and MUST NOT invent requirement IDs.
+- The rendered book's source link MUST name the Forgejo repository.
 
 ## SV-GOV-006 — Agent authority
 

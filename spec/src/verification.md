@@ -16,7 +16,7 @@
 | SV-ARCH-004 | Implemented | PATH resolution contract; dependency-free published manifest checks                                                                                  |
 | SV-ARCH-005 | Implemented | runtime-boundary audit, frozen-lockfile CI, and publint tests                                                                                        |
 | SV-ARCH-006 | Implemented | `package.json`; package publication contract test; packed consumer suite; 0.2.1 artifact preparation                                                 |
-| SV-ARCH-007 | Implemented | `.github/workflows/npm-publish.yml`; immutable tag/OIDC gates; 0.2.1 publication remains pending                                                     |
+| SV-ARCH-007 | Implemented | `.forgejo/workflows/release.yml`; `src/package-contract.spec.ts`; first Forgejo publication remains pending                                                     |
 | SV-ARCH-008 | Implemented | `tests/architecture.test.ts`; `pnpm check:architecture` gate                                                                                         |
 | SV-ARCH-009 | Implemented | `scripts/architecture-fixtures`; dump-name and production-import cases                                                                               |
 | SV-CFG-001  | Implemented | `src/config.ts`; neutral profiles; five consumer configs                                                                                             |

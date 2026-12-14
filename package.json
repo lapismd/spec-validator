@@ -14,15 +14,15 @@
   "author": "Steve Juma <help@lapis.md>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lapismd/spec-validator.git"
+    "url": "git+https://code.ju.ma/lapismd/spec-validator.git"
   },
-  "homepage": "https://github.com/lapismd/spec-validator",
+  "homepage": "https://code.ju.ma/lapismd/spec-validator",
   "bugs": {
-    "url": "https://github.com/lapismd/spec-validator/issues"
+    "url": "https://code.ju.ma/lapismd/spec-validator/issues"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org"
+    "registry": "https://code.ju.ma/api/packages/lapismd/npm/"
   },
   "type": "module",
   "bin": {
@@ -87,6 +87,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.31.1",
     "@types/node": "^22.15.0",
     "markdownlint-cli2": "^0.22.1",
     "prettier": "^3.6.2",

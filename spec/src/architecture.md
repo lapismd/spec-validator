@@ -90,21 +90,23 @@ trusted-publish gates; release preparation creates no tag or publication.
 
 ### Acceptance details
 
-- The manifest MUST declare public npm access and identify `https://github.com/lapismd/spec-validator` as the canonical public repository, homepage, and issue tracker root.
+- The manifest MUST declare public npm access and identify `https://code.ju.ma/lapismd/spec-validator` as the canonical public repository, homepage, and issue tracker root.
 - The package allowlist MUST contain only built runtime and type output, the optional usage skill, README, changelog, license, and package metadata.
 - Runtime and optional peer dependencies MUST use portable semver ranges without local protocols or machine paths.
 - The packed binary, Node exports, documentation files, and license MUST resolve without consulting the source checkout.
 
-## SV-ARCH-007 — Trusted npm publication
+## SV-ARCH-007 — Release publication
 
-**Requirement.** Stable npm releases MUST be published from an exact repository tag through GitHub Actions trusted publishing, with the validated package artifact preserved across the publication boundary.
+**Requirement.** Stable releases MUST be published to the `code.ju.ma` npm registry from protected Forgejo `main` through the shared `release-tools release ci` job.
+
+Package version: 0.2.2.
 
 ### Acceptance details
 
-- The publication workflow MUST run only for `v*` tags and reject a tag whose version does not exactly match `package.json`.
-- The package gate MUST install from the frozen pnpm lockfile, run the canonical checks and tests, and upload exactly one npm tarball.
-- The publication job MUST download that verified tarball and use the protected `npm-production` environment with GitHub OIDC publish-only permission rather than an npm token.
-- A successful or retry-safe already-published release MUST verify the installed version, registry signatures, and Sigstore provenance, then create or retain a non-draft, non-prerelease GitHub Release for the exact existing tag.
+- Versions MUST change only through the generated Changesets version pull request, merged at its exact head after the required check succeeds.
+- The release job MUST run the canonical checks and tests before it versions or publishes, using an exact `@lapismd/release-tools` version.
+- Publication MUST use short-lived Authorized Integration credentials and record a tag and release for the published version.
+- The release job MUST stay skipped while the repository has no Authorized Integration audiences.
 
 ## SV-ARCH-008 — Counted-line budgets
 
