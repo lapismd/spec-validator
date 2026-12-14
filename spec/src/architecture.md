@@ -16,6 +16,10 @@ from `5094d832858cadf22f16956b7939552d59fed72a`. SV-ARCH-006/007 retain the
 same Node 22+ artifact allowlist, frozen dependency graph and immutable-tag
 trusted-publish gates; release preparation creates no tag or publication.
 
+`release-tools doctor` governs repository configuration: `release-tools.doctor.json`
+declares the required checks and the Turbo-cached build, `mise run doctor:local` runs
+in CI, and Forgejo Pages publishes the documentation linked from the README.
+
 ## Public surface coverage
 
 | Surface                | Public boundary | Requirement |

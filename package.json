@@ -80,7 +80,8 @@
     "ci": "pnpm install --frozen-lockfile",
     "fmt": "prettier . --write",
     "fmt:check": "prettier . --check",
-    "check": "pnpm run typecheck && pnpm run audit:runtime && pnpm run check:architecture && pnpm run spec:check && pnpm run publint"
+    "check": "pnpm run typecheck && pnpm run audit:runtime && pnpm run check:architecture && pnpm run spec:check && pnpm run publint",
+    "build:run": "pnpm run build"
   },
   "dependencies": {
     "jiti": "^2.6.1",
@@ -92,7 +93,8 @@
     "markdownlint-cli2": "^0.22.1",
     "prettier": "^3.6.2",
     "publint": "^0.3.24",
-    "tsx": "^4.20.5"
+    "tsx": "^4.20.5",
+    "turbo": "^2.11.14"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

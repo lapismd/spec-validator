@@ -16,3 +16,7 @@ run = "pnpm test:all"
 run = "pnpm build"
 [tasks.verify]
 depends = ["check", "test"]
+[tasks.doctor]
+run = "pnpm --config.@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ dlx @lapismd/release-tools@0.5.0 doctor"
+[tasks."doctor:local"]
+run = "pnpm --config.@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ dlx @lapismd/release-tools@0.5.0 doctor --local"
