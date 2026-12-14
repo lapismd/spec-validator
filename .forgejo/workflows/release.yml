@@ -37,7 +37,7 @@ jobs:
         run: |
           mise exec -- npm install --prefix "$RUNNER_TEMP/release-tools" --no-save --ignore-scripts \
             --@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ \
-            @lapismd/release-tools@0.4.1
+            @lapismd/release-tools@0.6.0
       - name: Version or publish
         run: |
           mise exec -- node "$RUNNER_TEMP/release-tools/node_modules/@lapismd/release-tools/dist/cli.js" release ci \
