@@ -10,4 +10,4 @@ build-dir = "book"
 create-missing = false
 
 [output.html]
-git-repository-url = "https://github.com/lapismd/spec-validator"
+git-repository-url = "https://code.ju.ma/lapismd/spec-validator"

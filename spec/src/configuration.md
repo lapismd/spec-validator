@@ -73,7 +73,9 @@ under the last acceptance detail above, because no reusable architecture
 validator exists yet. The counted-line contract itself is normative in
 [Architecture](./architecture.md) as SV-ARCH-008 and SV-ARCH-009.
 
-The release workflow is mapped to Architecture alongside package metadata so installation and publication changes retain same-change canonical coverage.
+Forgejo workflows under `.forgejo/workflows` are protected and mapped to
+Architecture alongside package metadata so installation and publication changes
+retain same-change canonical coverage.
 
 Doctor canonical-file discovery consumes the existing resolved verification
 `file`/`files` options without adding schema fields or consumer path defaults.

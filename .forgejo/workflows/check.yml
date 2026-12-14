@@ -1,0 +1,48 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+concurrency:
+  group: spec-validator-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  check:
+    name: check
+    runs-on: [lapis-light]
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      MISE_YES: "1"
+      MISE_LOCKED: "1"
+      LAPIS_CI_EVENT: ${{ github.event_name }}
+      LAPIS_CI_PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+      LAPIS_CI_PR_HEAD: ${{ github.event.pull_request.head.ref }}
+      LAPIS_DEPENDENCY_BOT_LOGIN: ${{ vars.LAPIS_DEPENDENCY_BOT_LOGIN }}
+    steps:
+      - name: Require manual promotion for fork PRs
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo 'Review the exact fork head and promote it to a same-repository branch/PR for required validation.' >&2
+          exit 1
+      - uses: https://data.forgejo.org/actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: https://code.ju.ma/lapismd/release-tools/actions/mise-setup@0b5d4b45e7767247c3a7699c295b7ad5e1a241ed
+      - name: Specification-first gate for the exact change range
+        env:
+          SPEC_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          SPEC_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -z "$SPEC_BASE" ] || [ "$SPEC_BASE" = 0000000000000000000000000000000000000000 ]; then
+            SPEC_BASE=$(git rev-parse "$SPEC_HEAD^1")
+          fi
+          mise exec -- pnpm spec:first --base "$SPEC_BASE" --head "$SPEC_HEAD"
+      - name: Run canonical checks
+        run: |
+          mise run check
+          mise run test

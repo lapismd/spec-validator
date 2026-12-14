@@ -1,0 +1,18 @@
+[tools]
+node = "24.15.0"
+pnpm = "10.34.5"
+"github:rust-lang/mdBook" = "0.5.4"
+jj = "0.45.1"
+[settings]
+lockfile = true
+download_cache = true
+[tasks.install]
+run = "pnpm install --frozen-lockfile --prefer-offline --store-dir ~/.local/share/pnpm/store"
+[tasks.check]
+run = "pnpm check"
+[tasks.test]
+run = "pnpm test:all"
+[tasks.build]
+run = "pnpm build"
+[tasks.verify]
+depends = ["check", "test"]

@@ -19,16 +19,16 @@ test("public package metadata names the canonical source and artifact files", ()
   assert.notEqual(manifest.private, true);
   assert.deepEqual(manifest.publishConfig, {
     access: "public",
-    registry: "https://registry.npmjs.org",
+    registry: "https://code.ju.ma/api/packages/lapismd/npm/",
   });
   assert.equal(
     manifest.repository?.url,
-    "git+https://github.com/lapismd/spec-validator.git",
+    "git+https://code.ju.ma/lapismd/spec-validator.git",
   );
-  assert.equal(manifest.homepage, "https://github.com/lapismd/spec-validator");
+  assert.equal(manifest.homepage, "https://code.ju.ma/lapismd/spec-validator");
   assert.equal(
     manifest.bugs?.url,
-    "https://github.com/lapismd/spec-validator/issues",
+    "https://code.ju.ma/lapismd/spec-validator/issues",
   );
   assert.deepEqual(manifest.files, [
     "dist/**/*",
@@ -58,17 +58,14 @@ test("the package stays pure Node without QMD or Deno runtime declarations", () 
   }
 });
 
-test("trusted publication records the exact tag as a GitHub release", () => {
-  const workflow = readFileSync(".github/workflows/npm-publish.yml", "utf8");
+test("releases publish from protected main through the shared release job", () => {
+  const workflow = readFileSync(".forgejo/workflows/release.yml", "utf8");
 
-  assert.match(workflow, /pnpm install --frozen-lockfile/);
-  assert.doesNotMatch(workflow, /\bdeno\b/iu);
-  assert.match(workflow, /release-notes:/);
-  assert.match(workflow, /needs:\n\s+- package-gate\n\s+- verify-provenance/);
-  assert.match(workflow, /if: needs\.verify-provenance\.result == 'success'/);
-  assert.match(workflow, /gh release create "\$GITHUB_REF_NAME"/);
-  assert.match(workflow, /--verify-tag/);
-  assert.match(workflow, /gh release view "\$GITHUB_REF_NAME"/);
-  assert.match(workflow, /--json isDraft/);
-  assert.match(workflow, /--json isPrerelease/);
+  assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
+  assert.match(workflow, /mise run check\n\s+mise run test/);
+  assert.match(workflow, /@lapismd\/release-tools@\d+\.\d+\.\d+\n/);
+  assert.match(workflow, /release ci/);
+  assert.match(workflow, /--checks 'Check \/ check \(pull_request\)'/);
+  assert.match(workflow, /--publish-checks 'Check \/ check \(push\)'/);
+  assert.doesNotMatch(workflow, /secrets\./);
 });

@@ -1,0 +1,47 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: spec-validator-release
+  cancel-in-progress: false
+# Authorized Integrations accept the job's OIDC token; the automatic token would
+# not trigger checks on the version pull request.
+enable-openid-connect: true
+jobs:
+  release:
+    name: Version and publish
+    # Stays skipped until the repository's Authorized Integrations exist.
+    if: github.ref == 'refs/heads/main' && vars.RELEASE_REPOSITORY_AUDIENCE != ''
+    runs-on: [lapis-light]
+    timeout-minutes: 45
+    env:
+      CI: "true"
+      MISE_YES: "1"
+      MISE_LOCKED: "1"
+      RELEASE_REPOSITORY_AUDIENCE: ${{ vars.RELEASE_REPOSITORY_AUDIENCE }}
+      RELEASE_PACKAGE_AUDIENCE: ${{ vars.RELEASE_PACKAGE_AUDIENCE }}
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: https://code.ju.ma/lapismd/release-tools/actions/mise-setup@0b5d4b45e7767247c3a7699c295b7ad5e1a241ed
+      - name: Test the release candidate
+        run: |
+          mise run check
+          mise run test
+      - name: Install the release CLI outside the checkout
+        run: |
+          mise exec -- npm install --prefix "$RUNNER_TEMP/release-tools" --no-save --ignore-scripts \
+            --@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ \
+            @lapismd/release-tools@0.4.1
+      - name: Version or publish
+        run: |
+          mise exec -- node "$RUNNER_TEMP/release-tools/node_modules/@lapismd/release-tools/dist/cli.js" release ci \
+            --repository lapismd/spec-validator --forgejo https://code.ju.ma/api/v1/ \
+            --destination https://code.ju.ma/api/packages/lapismd/npm/ \
+            --checks 'Check / check (pull_request)' --publish-checks 'Check / check (push)' \
+            --version-command 'node scripts/version.mjs' --allow spec/src/architecture.md --apply
