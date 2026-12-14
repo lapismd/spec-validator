@@ -6,6 +6,10 @@ The 0.2.1 patch preparation records the existing configured-matrix doctor fix
 and current-version artifact evidence under SV-DOC-004 and SV-ARCH-006/007.
 The mapped canonical owners and exact-range release gates remain unchanged.
 
+`release-tools doctor` governs repository configuration: `release-tools.doctor.json`
+declares the required checks and the Turbo-cached build, `mise run doctor:local` runs
+in CI, and Forgejo Pages publishes the documentation linked from the README.
+
 ## Public surface coverage
 
 | Surface             | Public boundary | Requirement |

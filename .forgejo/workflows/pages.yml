@@ -1,0 +1,52 @@
+name: Publish specification
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: spec-validator-pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    name: Build and publish the specification
+    if: github.ref == 'refs/heads/main'
+    runs-on: [lapis-light]
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      MISE_YES: "1"
+      MISE_LOCKED: "1"
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: https://code.ju.ma/lapismd/release-tools/actions/mise-setup@0b5d4b45e7767247c3a7699c295b7ad5e1a241ed
+        with:
+          initialize-jj: "true"
+      - name: Build the canonical specification
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          mise exec -- pnpm spec:build
+          test -f spec/book/index.html
+          printf '{"repository":"lapismd/spec-validator","commit":"%s"}\n' "$SOURCE_COMMIT" > spec/book/source.json
+      - name: Publish to Pages
+        uses: https://codeberg.org/git-pages/action@2b24bbb7ff943d3c8fe1df91326adec66daea6dd
+        with:
+          site: https://lapismd.pages.retin.eu/spec-validator/
+          source: spec/book/
+          token: ${{ forge.token }}
+      - name: Verify the published source
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          mise exec -- node --input-type=module <<'JS'
+          const response = await fetch('https://lapismd.pages.retin.eu/spec-validator/source.json', {cache:'no-store',redirect:'error',signal:AbortSignal.timeout(30000)});
+          if (!response.ok) throw Error(`Pages source.json: ${response.status}`);
+          if ((await response.json()).commit !== process.env.SOURCE_COMMIT) throw Error('Published source mismatch');
+          JS

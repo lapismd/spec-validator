@@ -1,5 +1,8 @@
 # @lapismd/spec-validator
 
+[![Check](https://code.ju.ma/lapismd/spec-validator/badges/workflows/check.yml/badge.svg?branch=main)](https://code.ju.ma/lapismd/spec-validator/actions?workflow=check.yml)
+[![Specification](https://img.shields.io/badge/spec-live-blue)](https://lapismd.pages.retin.eu/spec-validator/)
+
 `@lapismd/spec-validator` is a configurable CLI and TypeScript library for
 repositories that treat Markdown specifications as a governed, testable
 contract. It keeps canonical specification chapters, verification evidence,

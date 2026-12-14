@@ -1,0 +1,13 @@
+{
+  "repository": "lapismd/spec-validator",
+  "checks": ["Check / check (pull_request)"],
+  "turbo": {
+    "buildTasks": ["build:run"],
+    "jobs": [
+      {
+        "workflow": "check.yml",
+        "job": "check"
+      }
+    ]
+  }
+}
