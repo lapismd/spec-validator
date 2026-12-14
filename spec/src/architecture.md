@@ -108,7 +108,7 @@ Package version: 0.2.2.
 ### Acceptance details
 
 - Versions MUST change only through the generated Changesets version pull request, merged at its exact head after the required check succeeds.
-- The release job MUST run the canonical checks and tests before it versions or publishes, using an exact `@lapismd/release-tools` version.
+- The release job MUST run the canonical checks and tests before it versions or publishes, using an exact `@lapismd/release-tools` version of 0.6.0 or later, which attaches each package tarball to its release.
 - Publication MUST use short-lived Authorized Integration credentials and record a tag and release for the published version.
 - The release job MUST stay skipped while the repository has no Authorized Integration audiences.
 
