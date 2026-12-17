@@ -22,6 +22,11 @@ trusted-publish gates; release preparation creates no tag or publication.
 declares the required checks and the Turbo-cached build, `mise run doctor:local` runs
 in CI, and Forgejo Pages publishes the documentation linked from the README.
 
+The development toolchain uses Changesets 3 and markdownlint-cli2 0.24 with
+patched KaTeX 0.18.2 for Markdown math parsing. These dependencies stay outside
+the published runtime. Mise uses the same pnpm store for installation and later
+commands, so local qualification does not depend on a different global store.
+
 ## Public surface coverage
 
 | Surface                | Public boundary | Requirement |
