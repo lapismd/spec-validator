@@ -105,7 +105,7 @@ in CI, and Forgejo Pages publishes the documentation linked from the README.
 
 **Requirement.** Stable releases MUST be published to the `code.ju.ma` npm registry from protected Forgejo `main` through the shared `release-tools release ci` job.
 
-Package version: 0.2.2.
+Package version: 0.2.3.
 
 ### Acceptance details
 
