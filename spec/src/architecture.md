@@ -1,5 +1,7 @@
 # Architecture
 
+Required Forgejo validation MUST supersede older PR/main work while exact-head manual runs remain independent; release and Pages writers MUST stay serialized separately. Mise doctor MUST use release-tools 0.6.4 or later and audit the declared validation supersession policy.
+
 The public dependency-update classifier MUST remain pure and dependency-free;
 VCS adapters supply complete before/after bytes for versioned manifest formats.
 
@@ -85,7 +87,7 @@ in CI, and Forgejo Pages publishes the documentation linked from the README.
 
 - The root MUST contain one `package.json` and one `pnpm-lock.yaml`, MUST NOT contain `deno.json`, `deno.lock`, or Deno entry points, and MUST validate the built npm surface with `publint`.
 - `pnpm install --frozen-lockfile` MUST reproduce every development dependency before validation in CI.
-- Cross-repository orchestration MUST use the versioned workspace schema, explicit dependency directions, build freshness checks, and content-addressed invalidation for declared deterministic tasks; active repository tasks and guidance MUST invoke pnpm package scripts rather than Deno or Turbo.
+- Cross-repository orchestration MUST use the versioned workspace schema, explicit dependency directions, build freshness checks, and content-addressed invalidation for declared deterministic tasks; active repository tasks and guidance MUST invoke pnpm package scripts rather than Deno, while locked mise MAY use signed Turbo caching only around deterministic package builds without replacing workspace orchestration.
 - A runtime-boundary audit MUST fail on residual Deno globals, `jsr:` imports, or retired Deno runtime files in first-party source, scripts, tests, and workspace tooling.
 
 ## SV-ARCH-006 — Public package
