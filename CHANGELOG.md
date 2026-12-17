@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.3
+
+### Patch Changes
+
+- f187afd: Publish from Forgejo to the `code.ju.ma` npm registry and point the package's
+  repository, homepage and issue tracker metadata at Forgejo.
+
 ## 0.2.2
 
 Add opt-in `specFirst.dependencyUpdates` so existing npm, pnpm catalog/override,
