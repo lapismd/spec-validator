@@ -6,6 +6,10 @@ jj = "0.45.1"
 [settings]
 lockfile = true
 download_cache = true
+[env]
+npm_config_store_dir = "{{env.HOME}}/.local/share/pnpm/store"
+TURBO_API = "https://turbo-cache.app.ju.ma"
+TURBO_TEAM = "lapismd"
 [tasks.install]
 run = "pnpm install --frozen-lockfile --prefer-offline --store-dir ~/.local/share/pnpm/store"
 [tasks.check]
