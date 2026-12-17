@@ -3,10 +3,11 @@ on:
   push:
     branches: [main]
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
 concurrency:
-  group: spec-validator-check-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.run_id }}
+  group: spec-validator-check-${{ github.event.pull_request.number ||
+    (github.event_name == 'push' && github.ref) || github.run_id }}
   cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 jobs:
   check:
@@ -27,7 +28,8 @@ jobs:
       LAPIS_DEPENDENCY_BOT_LOGIN: ${{ vars.LAPIS_DEPENDENCY_BOT_LOGIN }}
     steps:
       - name: Require manual promotion for fork PRs
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        if: github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name != github.repository
         run: |
           echo 'Review the exact fork head and promote it to a same-repository branch/PR for required validation.' >&2
           exit 1
@@ -56,3 +58,11 @@ jobs:
         run: mise run doctor:local
       - name: Build through the shared Turbo cache
         run: mise run build
+    if: github.event.action != 'closed'
+  closed:
+    name: Cancel validation of a closed pull request
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on:
+      - lapis-light
+    steps:
+      - run: echo 'Closed PR validation cancelled'
