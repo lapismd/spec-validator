@@ -71,6 +71,10 @@ requirements for implementation, scripts, public APIs and other configuration.
 It MUST NOT skip validation, configured functional lanes, audits or release gates.
 The opt-in classifies a stable version change in a literal release-tools doctor
 command in mise as dependency-only when the rest of the file is byte-identical.
+It also classifies an existing literal 40-hex commit pin update for the same
+action or reusable workflow in Forgejo or GitHub workflows and composite
+actions when all remaining bytes match. Both revisions MUST parse as YAML and
+place the pin in an executable `uses` field.
 
 ### Acceptance details
 
