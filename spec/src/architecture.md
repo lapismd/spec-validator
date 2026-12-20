@@ -6,7 +6,8 @@ all other jobs for that event. Mise doctor 0.7.0 or later MUST audit this bounda
 Required Forgejo validation MUST supersede older PR/main work while exact-head manual runs remain independent; release and Pages writers MUST stay serialized separately. Mise doctor MUST use release-tools 0.6.4 or later and audit the declared validation supersession policy.
 
 The public dependency-update classifier MUST remain pure and dependency-free;
-VCS adapters supply complete before/after bytes for versioned manifest formats.
+VCS adapters supply complete before/after bytes for versioned manifests and
+literal mise doctor pins.
 
 The repository is a pure Node package: pnpm owns dependency installation and repository tasks, TypeScript compiles `src` to the published `dist` output, and Node 22 or newer is the only runtime requirement for contributors and consumers.
 
