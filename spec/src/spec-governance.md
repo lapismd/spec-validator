@@ -69,6 +69,8 @@ author and event. The exemption MUST use complete before/after file evidence,
 preserve dependency names and non-version manifest fields, and retain mapped
 requirements for implementation, scripts, public APIs and other configuration.
 It MUST NOT skip validation, configured functional lanes, audits or release gates.
+The opt-in classifies a stable version change in a literal release-tools doctor
+command in mise as dependency-only when the rest of the file is byte-identical.
 
 ### Acceptance details
 

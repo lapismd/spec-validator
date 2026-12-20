@@ -1,4 +1,5 @@
 import { dependencyVersion } from "./dependency-version.js";
+import { miseDoctorVersions } from "./mise-doctor-version.js";
 import {
   cargoVersions,
   goVersions,
@@ -16,7 +17,7 @@ const locks =
 export function dependencyUpdatePath(path: string): boolean {
   return (
     locks.test(path) ||
-    /(?:^|\/)(?:package\.json|pnpm-workspace\.yaml|Cargo\.toml|go\.mod)$/.test(
+    /(?:^|\/)(?:package\.json|pnpm-workspace\.yaml|Cargo\.toml|go\.mod|\.?mise\.toml)$/.test(
       path,
     )
   );
@@ -101,6 +102,8 @@ export function isDependencyUpdate(change: DependencyUpdateChange): boolean {
   )
     return false;
   if (locks.test(path)) return before.length > 0 && after.length > 0;
+  if (/(?:^|\/)\.?mise\.toml$/.test(path))
+    return miseDoctorVersions(before) === miseDoctorVersions(after);
   try {
     if (/(?:^|\/)package\.json$/.test(path))
       return packageUpdate(before, after);
