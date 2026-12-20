@@ -119,7 +119,7 @@ commands, so local qualification does not depend on a different global store.
 
 **Requirement.** Stable releases MUST be published to the `code.ju.ma` npm registry from protected Forgejo `main` through the shared `release-tools release ci` job.
 
-Package version: 0.2.4.
+Package version: 0.2.5.
 
 ### Acceptance details
 

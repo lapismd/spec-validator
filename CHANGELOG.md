@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5
+
+### Patch Changes
+
+- 0385af1: Treat verified immutable action pin updates as dependency-only when enabled. Changes to action identity, workflow inputs, scripts, and other workflow fields still require their mapped specification.
+
 ## 0.2.4
 
 ### Patch Changes
