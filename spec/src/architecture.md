@@ -5,6 +5,9 @@ all other jobs for that event. Mise doctor 0.7.0 or later MUST audit this bounda
 
 Required Forgejo validation MUST supersede older PR/main work while exact-head manual runs remain independent; release and Pages writers MUST stay serialized separately. Mise doctor MUST use release-tools 0.6.4 or later and audit the declared validation supersession policy.
 
+Forgejo validation, Pages, and release preparation use the shared mise setup
+action from the published release-tools 0.11.0 source revision.
+
 The public dependency-update classifier MUST remain pure and dependency-free;
 VCS adapters supply complete before/after bytes for versioned manifests and
 literal mise doctor pins.
