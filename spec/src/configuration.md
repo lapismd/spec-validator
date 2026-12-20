@@ -1,7 +1,7 @@
 # Configuration
 
 `validators.specFirst.dependencyUpdates` defaults to false; true exempts verified
-existing dependency version updates and lockfile refreshes without exempting
+existing dependency version updates, immutable action pin updates, and lockfile refreshes without exempting
 other changed files or disabling any validator or functional lane.
 
 The package's protected change map includes extracted book lifecycle, scoped search result, and doctor QMD probe modules under their existing architecture, search, and doctor owners.

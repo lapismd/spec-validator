@@ -12,6 +12,8 @@ The public dependency-update classifier MUST remain pure and dependency-free;
 VCS adapters supply complete before/after bytes for versioned manifests and
 literal mise doctor pins.
 
+Workflow pin classification parses YAML to identify literal action references at workflow job, step, and composite action positions. It uses the parsed scalar range to preserve all other workflow source bytes.
+
 The repository is a pure Node package: pnpm owns dependency installation and repository tasks, TypeScript compiles `src` to the published `dist` output, and Node 22 or newer is the only runtime requirement for contributors and consumers.
 
 Trusted dependency-bot pull requests use the shared PR-author specification

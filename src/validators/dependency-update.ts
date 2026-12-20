@@ -1,3 +1,4 @@
+import { actionPinPath, actionPinUpdate } from "./action-pin.js";
 import { dependencyVersion } from "./dependency-version.js";
 import { miseDoctorVersions } from "./mise-doctor-version.js";
 import {
@@ -17,6 +18,7 @@ const locks =
 export function dependencyUpdatePath(path: string): boolean {
   return (
     locks.test(path) ||
+    actionPinPath(path) ||
     /(?:^|\/)(?:package\.json|pnpm-workspace\.yaml|Cargo\.toml|go\.mod|\.?mise\.toml)$/.test(
       path,
     )
@@ -105,6 +107,7 @@ export function isDependencyUpdate(change: DependencyUpdateChange): boolean {
   if (/(?:^|\/)\.?mise\.toml$/.test(path))
     return miseDoctorVersions(before) === miseDoctorVersions(after);
   try {
+    if (actionPinPath(path)) return actionPinUpdate(path, before, after);
     if (/(?:^|\/)package\.json$/.test(path))
       return packageUpdate(before, after);
     const normalize = /(?:^|\/)pnpm-workspace\.yaml$/.test(path)

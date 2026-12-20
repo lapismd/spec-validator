@@ -358,8 +358,8 @@
       "forbiddenImportCount": 0
     },
     "src/validators/dependency-update.ts": {
-      "countedLines": 114,
-      "physicalLines": 121,
+      "countedLines": 117,
+      "physicalLines": 124,
       "forbiddenImportCount": 0
     },
     "src/validators/dependency-updates.spec.ts": {
