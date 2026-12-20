@@ -25,7 +25,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           fetch-depth: 0
-      - uses: https://code.ju.ma/lapismd/release-tools/actions/mise-setup@0b5d4b45e7767247c3a7699c295b7ad5e1a241ed
+      - uses: https://code.ju.ma/lapismd/release-tools/actions/mise-setup@741e9d07e73e763ca0a271b93e634322d4463445
         with:
           initialize-jj: "true"
       - name: Build the canonical specification
