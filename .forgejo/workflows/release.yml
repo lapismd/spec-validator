@@ -28,7 +28,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           fetch-depth: 0
-      - uses: https://code.ju.ma/lapismd/release-tools/actions/mise-setup@3a2f70f584c7acc53e8a186a9104cbf3fa343826
+      - uses: https://code.ju.ma/lapismd/release-tools/actions/mise-setup@d2d0baee8e7ab8e8c01b590706d2aac92e1c620d
       - name: Test the release candidate
         run: |
           mise run check
@@ -37,7 +37,7 @@ jobs:
         run: |
           mise exec -- npm install --prefix "$RUNNER_TEMP/release-tools" --no-save --ignore-scripts \
             --@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ \
-            @lapismd/release-tools@0.6.5
+            @lapismd/release-tools@0.11.5
       - name: Version or publish
         run: |
           mise exec -- node "$RUNNER_TEMP/release-tools/node_modules/@lapismd/release-tools/dist/cli.js" release ci \
