@@ -21,6 +21,9 @@ run = "pnpm exec turbo run build:run --summarize"
 [tasks.verify]
 depends = ["check", "test"]
 [tasks.doctor]
-run = "pnpm --config.@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ dlx @lapismd/release-tools@0.11.5 doctor"
+run = "pnpm --config.@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ dlx @lapismd/release-tools@0.11.10 doctor"
 [tasks."doctor:local"]
-run = "pnpm --config.@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ dlx @lapismd/release-tools@0.11.5 doctor --local"
+run = "pnpm --config.@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ dlx @lapismd/release-tools@0.11.10 doctor --local"
+
+[tasks."dependency:spec"]
+file = "https://code.ju.ma/lapismd/dependency-automation/raw/commit/1e93d5139c3a3f390255c17fb4ef80036ac474c2/templates/spec-policy.mjs"
