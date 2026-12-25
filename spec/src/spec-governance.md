@@ -115,3 +115,9 @@ that shared action pins agree and the release CLI and Doctor use the same versio
 - Publishable manifests must contain portable ranges without machine-specific paths.
 - Agents MUST NOT vendor dependency source, mutate dependency `node_modules`, or add checkout-specific dependency paths.
 - Dependency source fixes MUST be made in the owning repository and consumed through a released package version.
+
+## Shared specification task
+
+Forgejo invokes the shared task from an immutable Dependency Automation
+revision. The task retains the exact revision arguments and exercises the
+repository-built CLI.

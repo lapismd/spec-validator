@@ -194,3 +194,9 @@ its successful existing Check workflow while preserving the tag/OIDC publisher.
 - The existing verified npm notifier MUST remain after provenance acceptance; this adoption MUST NOT create a version job, release tag or publication.
 - The root and private workspace tool currently consume no Lapis npm dependency; a normal functional test MUST fail if that no-update shape changes, requiring source-owned intake qualification before a dependency writer is admitted.
 - Activation MAY follow source merge and successful checks under standing operator approval; ordinary reconciliation MUST report an honest no-op while no eligible dependency exists, without manufacturing release intent.
+
+## Shared specification task
+
+The repository invokes the pinned Dependency Automation mise task with
+`--local` to exercise its own built CLI. This keeps architecture and test
+lanes in the aggregate check for trusted automation and ordinary changes.

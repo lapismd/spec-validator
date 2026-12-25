@@ -72,11 +72,6 @@
       "physicalLines": 12,
       "forbiddenImportCount": 0
     },
-    "scripts/dependency-automation/spec-policy.mjs": {
-      "countedLines": 125,
-      "physicalLines": 132,
-      "forbiddenImportCount": 0
-    },
     "scripts/prepare-cli-bin.ts": {
       "countedLines": 46,
       "physicalLines": 50,
