@@ -63,7 +63,7 @@ test("releases publish from protected main through the shared release job", () =
 
   assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
   assert.match(workflow, /mise run check\n\s+mise run test/);
-  assert.match(workflow, /@lapismd\/release-tools@\d+\.\d+\.\d+\n/);
+  assert.match(workflow, /"@lapismd\/release-tools@\$version"/);
   assert.match(workflow, /release ci/);
   assert.match(workflow, /--checks 'Check \/ check \(pull_request\)'/);
   assert.match(workflow, /--publish-checks 'Check \/ check \(push\)'/);
