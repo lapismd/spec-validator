@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 test("pure validation supersedes main and PR work but isolates manual runs", () => {
   const workflow = readFileSync(
     new URL("../.forgejo/workflows/check.yml", import.meta.url),
@@ -43,7 +45,38 @@ test("Forgejo validation, Pages and publication use one Release Tools source", (
     [...contents.matchAll(/@lapismd\/release-tools@(\d+\.\d+\.\d+)/g)].map(
       (match) => match[1],
     );
-  const [release] = versions(read(".forgejo/workflows/release.yml"));
+  const releaseWorkflow = read(".forgejo/workflows/release.yml");
+  assert.match(
+    releaseWorkflow,
+    /mise tasks info doctor --json \| mise exec -- node scripts\/release-tools-version\.mjs/,
+  );
+  assert.match(releaseWorkflow, /"@lapismd\/release-tools@\$version"/);
+  assert.match(releaseWorkflow, /--no-save --ignore-scripts/);
+  assert.match(
+    releaseWorkflow,
+    /--@lapismd:registry=https:\/\/code\.ju\.ma\/api\/packages\/lapismd\/npm\//,
+  );
+  const task = execFileSync("mise", ["tasks", "info", "doctor", "--json"], {
+    encoding: "utf8",
+  });
+  const resolver = fileURLToPath(
+    new URL("release-tools-version.mjs", import.meta.url),
+  );
+  const release = execFileSync(process.execPath, [resolver], {
+    input: task,
+    encoding: "utf8",
+  }).trim();
   assert.match(release, /^\d+\.\d+\.\d+$/);
   assert.deepEqual(versions(read("mise.toml")), [release, release]);
+  assert.throws(
+    () =>
+      execFileSync(process.execPath, [resolver], {
+        input: task.replace(
+          "code.ju.ma/api/packages/lapismd/npm/",
+          "example.com/npm/",
+        ),
+        stdio: ["pipe", "pipe", "pipe"],
+      }),
+    /Expected the stable Forgejo Release Tools Doctor pin/,
+  );
 });

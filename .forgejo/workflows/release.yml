@@ -34,10 +34,13 @@ jobs:
           mise run check
           mise run test
       - name: Install the release CLI outside the checkout
+        shell: bash
         run: |
+          set -euo pipefail
+          version=$(mise tasks info doctor --json | mise exec -- node scripts/release-tools-version.mjs)
           mise exec -- npm install --prefix "$RUNNER_TEMP/release-tools" --no-save --ignore-scripts \
             --@lapismd:registry=https://code.ju.ma/api/packages/lapismd/npm/ \
-            @lapismd/release-tools@0.11.10
+            "@lapismd/release-tools@$version"
       - name: Version or publish
         run: |
           mise exec -- node "$RUNNER_TEMP/release-tools/node_modules/@lapismd/release-tools/dist/cli.js" release ci \
