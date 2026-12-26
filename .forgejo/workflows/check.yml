@@ -38,7 +38,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 0
-      - uses: https://code.ju.ma/lapismd/release-tools/actions/mise-setup@990d02935acd5cfd76170ce4bb29641103491d9e
+      - uses: https://code.ju.ma/lapismd/release-tools/actions/mise-setup@a477d94b0cd19335d296a927cf00175b351cde34
       - name: Specification-first gate for the exact change range
         env:
           SPEC_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
